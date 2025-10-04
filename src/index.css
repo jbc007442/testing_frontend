@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce-custom {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1.5s ease-out;
+}
+
+.animate-bounce-custom {
+  animation: bounce-custom 2s infinite;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.5s ease-out forwards;
+}
+
+.animate-progress {
+  animation: progress linear;
+}
+
+
+
+
+/* Custom animation for moving gradient */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Extend Tailwind's utilities with custom gradient animation */
+.btn-gradient {
+  @apply px-6 py-2 rounded-full text-white font-semibold text-sm shadow-lg transition-transform transform hover:scale-110 hover:shadow-2xl relative overflow-hidden;
+  background: linear-gradient(90deg, #3b82f6, #1e3a8a, #3b82f6);
+  background-size: 200% 200%;
+  animation: gradientMove 3s ease infinite;
+}
+
+
+
+
+
+/* Hide scrollbar for both horizontal and vertical */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox */
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+
+
+
+
+
+
+
+/* customtoastify.css */
+.custom-toast {
+  font-family: Arial, sans-serif;
+  animation: fadeIn 0.3s ease, fadeOut 0.3s ease 3s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
